@@ -110,3 +110,11 @@ And it will generate a file called `predictions.png` which will look like:
 To get it ready for upload just delete my zip file and then zip all the files and directories into a new zip file.
 
 I'd encourage you to create your own S3 bucket to store the weights file and your input image.  Lots of good guides on youtube showing how to set up a S3 trigger to kick off your lambda function.  The main file to edit is `service.py` changing the bucket name and keys to match your bucket name.
+
+## Known issues
+
+- This was built against the Python 3.8 Lambda runtime, which AWS has since
+  retired. The prebuilt `darknet` binary needs rebuilding against a newer
+  runtime (3.11/3.12) and dependency updates before this will run today.
+- Weights are pulled from a personal S3 bucket — mirror your own copy of the
+  YOLOv3 weights and point `service.py` at it.
